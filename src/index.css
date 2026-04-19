@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased transition-colors duration-500;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-gold/20 text-gold;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-2 dark:bg-ink-2;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/60;
+  }
+}
+
+@layer components {
+  .section-tag {
+    @apply text-gold text-[0.68rem] tracking-[0.35em] uppercase font-sans font-light;
+  }
+
+  .gold-divider {
+    @apply w-10 h-px bg-gold my-5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 bg-gold text-white
+           text-[0.72rem] tracking-[0.22em] uppercase font-medium
+           transition-all duration-300 hover:bg-gold-light hover:-translate-y-0.5
+           hover:shadow-lg hover:shadow-gold/20 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 border border-white/50 text-white
+           text-[0.72rem] tracking-[0.22em] uppercase font-light
+           transition-all duration-300 hover:border-gold hover:text-gold;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center gap-2 px-8 py-3.5
+           border border-gold/40 text-gold
+           text-[0.72rem] tracking-[0.22em] uppercase font-medium
+           transition-all duration-300 hover:bg-gold hover:text-white;
+  }
+
+  .nav-link {
+    @apply text-[0.72rem] tracking-[0.16em] uppercase font-light
+           text-ink/60 dark:text-cream-3/60
+           hover:text-gold dark:hover:text-gold transition-colors duration-300
+           relative after:absolute after:bottom-[-2px] after:left-0 after:w-0
+           after:h-px after:bg-gold after:transition-all after:duration-300
+           hover:after:w-full;
+  }
+
+  .input-luxury {
+    @apply w-full px-4 py-3.5 bg-cream-2/50 dark:bg-ink-3/50
+           border border-cream-3 dark:border-ink-4/80
+           text-ink dark:text-cream text-sm font-light
+           placeholder:text-ink/30 dark:placeholder:text-cream/20
+           focus:outline-none focus:border-gold
+           transition-colors duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/80 dark:bg-ink-3/80 backdrop-blur-sm
+           border border-cream-3 dark:border-ink-4/60;
+  }
+}
+
+/* Marquee pause on hover */
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
